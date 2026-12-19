@@ -2,52 +2,62 @@
 
 **Reporting date:** 2026-12-20
 
-## Latest verified backend and database CI
+## Latest verified backend CI
 
-- Workflow: [Backend CI run 50553828061](https://github.com/hghafori88/englishlearning/actions/runs/50553828061)
-- Commit tested: `5a5a091bfbce67fe60ac36a76c840b088f0f74dd`
+- Workflow: [Backend CI run 50555307091](https://github.com/hghafori88/englishlearning/actions/runs/50555307091)
+- Commit tested: `1d7b2fb8a0a78e88f1fd19b97db3dac5edc4f631`
 - Environment: GitHub-hosted Ubuntu runner, Python 3.12.16, PostgreSQL 16 service, pytest 8.4.2.
 - Dependency installation: PASS.
 - PostgreSQL service initialization: PASS.
 - Alembic `upgrade head`: PASS.
 - Alembic `current`: PASS.
-- Ruff static analysis: PASS — `All checks passed!`
-- Pytest: PASS — 7 passed in 0.56 seconds.
+- Ruff static analysis: PASS.
+- Pytest: **31 passed in 1.29 seconds**.
 - Overall workflow conclusion: SUCCESS.
 
-## Test coverage
+## Backend test groups
 
-| Test | Purpose | Result |
+| Test group | Coverage | Result |
 |---|---|---|
-| `test_liveness_returns_service_metadata` | Liveness response metadata | PASS |
-| `test_root_exposes_health_path` | Service root endpoint | PASS |
-| `test_readiness_returns_200_when_database_is_available` | Readiness succeeds on available DB dependency | PASS |
-| `test_readiness_returns_503_when_database_is_unavailable` | Readiness fails closed on DB error | PASS |
-| `test_parent_can_own_multiple_children_and_record_consent` | Parent-child relationship and consent persistence | PASS |
-| `test_consent_cannot_be_recorded_by_a_different_parent` | Composite owner constraint | PASS |
-| `test_phone_lookup_hash_must_be_unique` | Unique parent phone lookup digest | PASS |
+| AI Gateway | Provider call, usage hook, missing-provider failure, timeout, empty LLM request | PASS |
+| Auth API | Missing configuration fail-closed; invalid E.164 input | PASS |
+| Auth crypto | Phone normalization, HMAC lookup, Fernet encryption/tamper detection, OTP verifier binding, session token digest | PASS |
+| Auth service | OTP issue/verify, parent account creation, session authentication/revocation, request throttling, bounded wrong attempts | PASS |
+| Child API | Authenticated child list/CRUD, consent history, no cross-parent reads/updates | PASS |
+| Health API | Liveness/root and readiness success/failure | PASS |
+| Learning engine | Completion vs mastery, required evidence gate, review intervals, failed response reset, owner scoping, score validation | PASS |
+| Database models | Multiple child profiles, consent ownership constraint, unique parent lookup hash, OTP/session constraints | PASS |
 
-The model tests use SQLite with foreign-key enforcement. The migration itself was applied to a real PostgreSQL 16 service in GitHub Actions.
+## PostgreSQL migration verification
+
+The CI migration step applied:
+- `0001_initial_schema`
+- `0002_auth_primitives`
+- `0003_learning_engine`
+
+The latest verified run reached the Alembic head on PostgreSQL 16 before running Ruff and pytest.
 
 ## Other checks
 
-| Check | Environment | Result | Notes |
-|---|---|---|---|
-| GitHub repository access and branch creation | GitHub connector | PASS | Read and write access verified |
-| Docker image build | Not executed | NOT VERIFIED | Docker build step not yet in CI |
-| Full Docker Compose runtime | Not executed | NOT VERIFIED | Compose file exists; stack not launched |
-| Flutter analysis/tests | Not executed | NOT VERIFIED | Flutter application not yet added |
-| Android release build | Not executed | NOT VERIFIED | No Flutter project yet |
-| iOS build/signing | Not executed | NOT VERIFIED | Requires macOS/Xcode and signing setup |
-| Web frontend build/tests | Not executed | NOT VERIFIED | Web apps not yet added |
-| End-to-end parent/child journey | Not executed | NOT VERIFIED | Product APIs/apps remain incomplete |
-| Security/dependency scanning | Partial | NOT VERIFIED | No complete security workflow/review yet |
-| Production deployment | Not attempted | DEFERRED | No production infrastructure or authorization |
+| Check | Result | Notes |
+|---|---|---|
+| Repository access and branch creation | PASS | GitHub read/write verified |
+| Backend CI / tests | PASS | 31 tests |
+| Docker image build | NOT VERIFIED | Docker build step not yet in CI |
+| Full Docker Compose runtime | NOT VERIFIED | Compose defined, not started |
+| Flutter Android analyze/tests/build | NOT VERIFIED | Workflow added; run pending |
+| Flutter iOS build | NOT VERIFIED | macOS no-code-sign workflow added; run pending |
+| Parent web build/tests | NOT VERIFIED | Parent web not implemented |
+| Admin web build/tests | NOT VERIFIED | Admin web not implemented |
+| End-to-end parent/child journey | NOT VERIFIED | Client apps and full learning activity APIs incomplete |
+| Full security/dependency review | NOT VERIFIED | No complete security scan or independent review |
+| Production deployment | DEFERRED | No production infrastructure or authorization |
 
 ## Historical CI findings
 
-- Initial TestClient use emitted a Starlette deprecation warning; tests were rewritten to use HTTPX ASGI transport.
-- Ruff identified unresolved model type references and an import-order issue; both were corrected before the successful PostgreSQL-enabled CI run.
-- GitHub Actions were upgraded to v7 releases for checkout and setup-python.
+- Replaced deprecated synchronous TestClient usage with HTTPX ASGI transport.
+- Corrected model forward references, Ruff import order, line-length and style issues.
+- Verified Alembic migrations against a PostgreSQL 16 service rather than relying only on SQLite tests.
+- Workflow uses current Node 24 compatible checkout/setup-python action releases.
 
 Do not infer completion of untested product functions from successful health/model tests.
