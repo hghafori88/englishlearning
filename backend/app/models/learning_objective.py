@@ -1,7 +1,17 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
-from sqlalchemy import Boolean, CheckConstraint, DateTime, Index, Integer, String, Text, func, true
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    Index,
+    Integer,
+    String,
+    Text,
+    func,
+    true,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy.types import Uuid
 
@@ -12,7 +22,8 @@ class LearningObjective(Base):
     __tablename__ = "learning_objectives"
     __table_args__ = (
         CheckConstraint(
-            "skill IN ('vocabulary', 'listening', 'speaking', 'phonics', 'sentence_building', 'reading')",
+            "skill IN ('vocabulary', 'listening', 'speaking', 'phonics', "
+            "'sentence_building', 'reading')",
             name="ck_learning_objectives_skill",
         ),
         CheckConstraint("sequence_order >= 0", name="ck_learning_objectives_sequence"),
