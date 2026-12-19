@@ -1,4 +1,5 @@
 from collections.abc import AsyncIterator
+from typing import Annotated
 
 from fastapi import Depends
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -21,9 +22,9 @@ def get_otp_delivery_provider() -> OtpDeliveryProvider:
 
 
 async def get_auth_service(
-    session: AsyncSession = Depends(get_db_session),
-    settings: Settings = Depends(get_settings),
-    delivery_provider: OtpDeliveryProvider = Depends(get_otp_delivery_provider),
+    session: Annotated[AsyncSession, Depends(get_db_session)],
+    settings: Annotated[Settings, Depends(get_settings)],
+    delivery_provider: Annotated[OtpDeliveryProvider, Depends(get_otp_delivery_provider)],
 ) -> AsyncIterator[AuthService]:
     yield AuthService(
         session=session,
