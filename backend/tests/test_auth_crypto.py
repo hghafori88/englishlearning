@@ -35,7 +35,7 @@ def test_phone_encryption_round_trips_and_rejects_tampering() -> None:
     ciphertext = encrypt_phone("+491701234567", key)
     assert decrypt_phone(ciphertext, key) == "+491701234567"
     with pytest.raises(EncryptionError):
-        decrypt_phone(ciphertext + "tampered", key)
+        decrypt_phone(ciphertext[:10] + ("A" if ciphertext[10] != "A" else "B") + ciphertext[11:], key)
 
 
 def test_otp_verifier_is_bound_to_phone_and_challenge() -> None:
