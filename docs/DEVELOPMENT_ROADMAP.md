@@ -7,7 +7,7 @@ The roadmap is ordered by dependency. Parallel work is appropriate only after mo
 - [x] Initialize version control and baseline project structure.
 - [x] Add FastAPI health endpoints and a backend test foundation.
 - [x] Add Docker and CI definitions.
-- [ ] Execute CI and correct any failures.
+- [x] Execute backend CI; Ruff and all four backend tests pass.
 - [ ] Complete architecture, API, database, AI, curriculum, and privacy specifications.
 
 ## Phase B — Backend and data
