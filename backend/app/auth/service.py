@@ -77,7 +77,9 @@ class AuthService:
     def _required_secret(self, attribute: str) -> str:
         value = getattr(self.settings, attribute, None)
         if not value:
-            raise AuthConfigurationError(\n                f"Authentication setting {attribute} is not configured."\n            )
+            raise AuthConfigurationError(
+                f"Authentication setting {attribute} is not configured."
+            )
         if len(value) < 32 and attribute != "phone_encryption_key":
             raise AuthConfigurationError(f"Authentication setting {attribute} is too short.")
         return value
