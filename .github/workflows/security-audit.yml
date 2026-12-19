@@ -1,0 +1,53 @@
+name: Dependency Security Audit
+
+on:
+  push:
+    branches: [main, "work/**"]
+    paths:
+      - "pyproject.toml"
+      - "apps/parent-web/**"
+      - "apps/admin-web/**"
+      - "apps/mobile/pubspec.yaml"
+      - ".github/workflows/security-audit.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "pyproject.toml"
+      - "apps/parent-web/**"
+      - "apps/admin-web/**"
+      - "apps/mobile/pubspec.yaml"
+      - ".github/workflows/security-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install project
+        run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+      - name: Audit Python environment
+        run: pip install pip-audit && pip-audit --strict
+
+  web-source:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        directory: [apps/parent-web, apps/admin-web]
+    defaults:
+      run:
+        working-directory: ${{ matrix.directory }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run frontend API client tests and syntax checks
+        run: npm test && npm run check
