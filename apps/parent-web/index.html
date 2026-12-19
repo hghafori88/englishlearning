@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-api-base="http://localhost:8000/api/v1">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d7775">
+    <meta
+      name="description"
+      content="پنل والدین برای مدیریت پروفایل و مشاهده مسیر یادگیری زبان انگلیسی کودک"
+    >
+    <title>پنل والدین | English Learning</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="صفحه اصلی">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>
+          <strong>English Learning</strong>
+          <small>پنل خانواده</small>
+        </span>
+      </a>
+      <span class="header-note">محیط امن مدیریت یادگیری کودک</span>
+    </header>
+
+    <main class="page-shell">
+      <section id="login-view" class="auth-layout">
+        <div class="intro-panel">
+          <span class="eyebrow">همراه مسیر یادگیری</span>
+          <h1>یادگیری انگلیسی، قدم‌به‌قدم و متناسب با کودک</h1>
+          <p>
+            از این بخش می‌توانید پروفایل کودک را مدیریت کنید، رضایت‌های لازم را ثبت کنید
+            و شواهد یادگیری را ببینید.
+          </p>
+          <div class="intro-points">
+            <span>مدیریت پروفایل کودک</span>
+            <span>مشاهده مسیر و مرورها</span>
+            <span>کنترل رضایت و حریم خصوصی</span>
+          </div>
+        </div>
+
+        <div class="panel auth-card">
+          <span class="eyebrow">ورود والدین</span>
+          <h2>ورود با شماره موبایل</h2>
+          <p class="muted">
+            کد یک‌بارمصرف فقط از طریق سرویس پیامک پیکربندی‌شده ارسال می‌شود.
+          </p>
+
+          <form id="otp-request-form" class="form-stack">
+            <label for="phone-number">شماره موبایل با کد کشور</label>
+            <input
+              id="phone-number"
+              name="phone_number"
+              type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              placeholder="+989121234567"
+              dir="ltr"
+              required
+            >
+            <button class="button button-primary" type="submit">درخواست کد ورود</button>
+          </form>
+
+          <form id="otp-verify-form" class="form-stack" hidden>
+            <label for="otp-code">کد شش‌رقمی</label>
+            <input
+              id="otp-code"
+              name="code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxlength="6"
+              placeholder="123456"
+              dir="ltr"
+              required
+            >
+            <button class="button button-primary" type="submit">تأیید و ورود</button>
+            <button class="button button-quiet" id="change-phone" type="button">تغییر شماره</button>
+          </form>
+          <div id="auth-message" class="message" role="status" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="dashboard-view" hidden>
+        <div class="dashboard-heading">
+          <div>
+            <span class="eyebrow">فضای خانواده</span>
+            <h1>مدیریت پروفایل‌های کودک</h1>
+            <p class="muted">اطلاعات و گزارش‌ها فقط برای والد احراز‌شده قابل مشاهده‌اند.</p>
+          </div>
+          <button id="logout-button" class="button button-quiet" type="button">خروج امن</button>
+        </div>
+
+        <div id="app-message" class="message" role="status" aria-live="polite"></div>
+
+        <div class="dashboard-grid">
+          <section class="panel create-panel">
+            <span class="eyebrow">پروفایل جدید</span>
+            <h2>افزودن کودک</h2>
+            <form id="child-form" class="form-stack">
+              <label for="child-name">نام نمایشی کودک</label>
+              <input
+                id="child-name"
+                name="display_name"
+                type="text"
+                maxlength="80"
+                autocomplete="off"
+                placeholder="مثلاً: کوچولوی من"
+                required
+              >
+              <div class="fixed-field">
+                <span>گروه سنی نسخه اول</span>
+                <strong>۶ تا ۸ سال</strong>
+              </div>
+
+              <fieldset class="consent-group">
+                <legend>رضایت‌ها و حریم خصوصی</legend>
+                <label class="check-row">
+                  <input id="consent-account" type="checkbox" required>
+                  <span>با پردازش حداقلی داده برای ایجاد و ارائه پروفایل آموزشی موافقم. (ضروری)</span>
+                </label>
+                <label class="check-row">
+                  <input id="consent-personalization" type="checkbox">
+                  <span>اجازه می‌دهم مسیر تمرین بر اساس شواهد یادگیری کودک شخصی‌سازی شود. (اختیاری)</span>
+                </label>
+                <label class="check-row">
+                  <input id="consent-voice" type="checkbox">
+                  <span>برای استفاده از قابلیت‌های صوتی آینده رضایت می‌دهم. (اختیاری)</span>
+                </label>
+              </fieldset>
+              <button class="button button-primary" type="submit">ایجاد پروفایل کودک</button>
+            </form>
+          </section>
+
+          <section class="panel children-panel">
+            <div class="section-title-row">
+              <div>
+                <span class="eyebrow">اعضای خانواده</span>
+                <h2>پروفایل‌های فعال</h2>
+              </div>
+              <button id="refresh-children" class="button button-quiet" type="button">بروزرسانی</button>
+            </div>
+            <div id="children-list" class="children-list">
+              <p class="muted">در حال دریافت اطلاعات...</p>
+            </div>
+          </section>
+        </div>
+
+        <section id="learning-panel" class="panel learning-panel" hidden>
+          <div class="section-title-row">
+            <div>
+              <span class="eyebrow">گزارش یادگیری</span>
+              <h2 id="learning-title">وضعیت هدف‌های آموزشی</h2>
+            </div>
+            <button id="close-learning" class="button button-quiet" type="button">بستن</button>
+          </div>
+          <div id="learning-summary" class="learning-summary"></div>
+        </section>
+
+        <p class="security-footnote">
+          نشست ورود در حافظه موقت همین صفحه نگهداری می‌شود و در حافظه دائمی مرورگر ذخیره نمی‌شود.
+          با بستن یا تازه‌سازی صفحه، باید دوباره وارد شوید.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>نسخه آزمایشی فنی — قابلیت‌های پیامک و هوش مصنوعی به سرویس واقعی نیاز دارند.</span>
+    </footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
