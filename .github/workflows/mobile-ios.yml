@@ -1,0 +1,43 @@
+name: Flutter iOS CI
+
+on:
+  push:
+    branches: [main, "work/**"]
+    paths:
+      - "apps/mobile/**"
+      - "scripts/bootstrap_mobile.*"
+      - ".github/workflows/mobile-ios.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/mobile/**"
+      - "scripts/bootstrap_mobile.*"
+      - ".github/workflows/mobile-ios.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2.23.0
+        with:
+          channel: stable
+          cache: true
+          pub-cache: true
+      - name: Generate iOS platform wrapper
+        run: flutter create --platforms=ios --org com.englishlearning --project-name englishlearning_mobile --no-pub .
+      - name: Resolve packages
+        run: flutter pub get
+      - name: Static analysis
+        run: flutter analyze --fatal-infos
+      - name: Widget tests
+        run: flutter test --reporter expanded
+      - name: iOS release build without code signing
+        run: flutter build ios --release --no-codesign
