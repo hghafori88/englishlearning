@@ -1,11 +1,11 @@
 import asyncio
 import os
 
-from sqlalchemy import select
-
 from backend.app.admin.security import hash_admin_password
 from backend.app.db.session import get_session_factory
 from backend.app.models import AdminUser
+
+from sqlalchemy import select
 
 
 async def bootstrap_admin() -> None:
