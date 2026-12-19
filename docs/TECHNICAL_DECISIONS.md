@@ -22,7 +22,7 @@
 - REST API prefix: `/api/v1`.
 - UTC timestamps in storage; localized Persian calendar formatting in presentation only.
 - Flutter native runner directories are generated via `flutter create` by scripts/CI to keep generated platform boilerplate out of the source increment.
-- Parent/admin web framework choice remains open; select a responsive RTL-first implementation before web coding.
+- Parent/admin web applications are responsive RTL-first static ES modules with browser-native modules and no runtime UI framework in the initial increment.
 - GitHub Actions is the backend and mobile verification environment.
 - Secrets are supplied only via environment/secret stores, never committed.
 
@@ -50,10 +50,8 @@ The first mastery gate requires at least three server-evaluated repeated-success
 
 The AI Gateway exposes provider protocols and a missing-provider implementation that raises an availability error. It does not generate synthetic production content when credentials or a provider are absent. Persistent budgets and safety moderation remain pending.
 
-## Open decisions
+## ADR-014 — Admin identity is separate from parent identity
 
-- SMS/OTP provider and delivery-region constraints.
-- Concrete ASR, TTS, LLM, and pronunciation assessment providers.
-- Object storage provider for audio/content assets.
-- Production hosting, monitoring, backups and managed secrets.
-- Analytics and crash-reporting providers, subject to privacy review.
+**Status:** IMPLEMENTED IN INITIAL FORM; SECURITY HARDENING PENDING.
+
+Admin accounts are provisioned by a one-time operator bootstrap script. Passwords are hashed with Argon2id. Admin sessions are random opaque tokens whose HMAC digests are stored in the database, and content-management APIs enforce admin roles. MFA, edge login throttling, password recovery, audit alerts and a managed key store remain required before production.
