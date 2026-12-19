@@ -7,12 +7,11 @@ from cryptography.fernet import Fernet
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from backend.app.auth.crypto import encrypt_phone, phone_lookup_digest, session_token_digest
-from backend.app.core.config import Settings
+from backend.app.core.config import Settings, get_settings
 from backend.app.db.base import Base
 from backend.app.db.session import get_db_session
 from backend.app.main import app
 from backend.app.models import Child, Parent, ParentSession
-from backend.app.core.config import get_settings
 
 
 @pytest_asyncio.fixture
