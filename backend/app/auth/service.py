@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
+from cryptography.fernet import Fernet
 from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -80,7 +81,14 @@ class AuthService:
             raise AuthConfigurationError(
                 f"Authentication setting {attribute} is not configured."
             )
-        if len(value) < 32 and attribute != "phone_encryption_key":
+        if attribute == "phone_encryption_key":
+            try:
+                Fernet(value.encode("ascii"))
+            except (ValueError, UnicodeEncodeError) as exc:
+                raise AuthConfigurationError(
+                    "PHONE_ENCRYPTION_KEY must be a valid Fernet key."
+                ) from exc
+        elif len(value) < 32:
             raise AuthConfigurationError(f"Authentication setting {attribute} is too short.")
         return value
 
