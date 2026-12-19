@@ -27,12 +27,6 @@ class LearningEvidence(Base):
             ondelete="CASCADE",
             name="fk_learning_evidence_child_parent",
         ),
-        ForeignKeyConstraint(
-            ["objective_id"],
-            ["learning_objectives.id"],
-            ondelete="RESTRICT",
-            name="fk_learning_evidence_objective",
-        ),
         CheckConstraint(
             "evidence_type IN ('presented', 'completed', 'response_correct', "
             "'response_incorrect', 'repeated_success', 'delayed_recall_pass', "
@@ -43,7 +37,12 @@ class LearningEvidence(Base):
             "score IS NULL OR (score >= 0 AND score <= 1)",
             name="ck_learning_evidence_score",
         ),
-        Index("ix_learning_evidence_child_objective_time", "child_id", "objective_id", "occurred_at"),
+        Index(
+            "ix_learning_evidence_child_objective_time",
+            "child_id",
+            "objective_id",
+            "occurred_at",
+        ),
     )
 
     id: Mapped[UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid4)
