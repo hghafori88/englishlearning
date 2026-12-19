@@ -1,0 +1,90 @@
+:root {
+  font-family: Tahoma, "Segoe UI", sans-serif;
+  color: #233449;
+  background: #f3f6fa;
+  --navy: #263a59;
+  --blue: #35679a;
+  --muted: #6a7a8d;
+  --line: #e2e8ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; min-height: 100vh; }
+button, input, textarea, select { font: inherit; }
+[hidden] { display: none !important; }
+.topbar {
+  min-height: 74px;
+  padding: 12px max(20px, calc((100vw - 1200px) / 2));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); }
+.brand-icon {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border-radius: 12px; background: var(--navy); color: white; font-weight: 900;
+}
+.brand strong, .brand small { display: block; }
+.brand small { margin-top: 3px; color: var(--muted); font-size: 12px; }
+.access-note { color: var(--muted); font-size: 12px; }
+.shell { width: min(1200px, calc(100% - 36px)); margin: 38px auto 70px; }
+.login-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: center; min-height: 560px; }
+.login-intro { padding: 18px; }
+.eyebrow { color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+h1 { margin: 10px 0 12px; font-size: clamp(28px, 4vw, 44px); line-height: 1.45; }
+h2 { margin: 8px 0 18px; font-size: 21px; }
+p { line-height: 1.9; }
+.login-intro p, .muted { color: var(--muted); }
+.panel { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 12px 30px rgba(37, 58, 89, .05); }
+.login-panel { width: 100%; max-width: 440px; justify-self: center; }
+.form { display: grid; gap: 11px; }
+.form label { margin-top: 4px; font-weight: 700; font-size: 13px; }
+input, textarea, select {
+  width: 100%; min-height: 44px; padding: 10px 12px;
+  border: 1px solid #cbd6e2; border-radius: 10px; outline: none; background: #fff;
+}
+textarea { resize: vertical; }
+input:focus, textarea:focus, select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(53,103,154,.12); }
+[dir="ltr"] { text-align: left; }
+.primary, .secondary, .danger {
+  min-height: 40px; padding: 9px 15px; border: 0; border-radius: 10px;
+  cursor: pointer; font-weight: 700;
+}
+.primary { color: white; background: var(--navy); }
+.primary:hover { background: #172945; }
+.secondary { color: #2e4d72; background: #eaf0f6; }
+.danger { color: #983d3d; background: #fff0ef; }
+.message { min-height: 22px; color: var(--muted); font-size: 13px; }
+.message[data-kind="error"] { color: #ad3333; }
+.message[data-kind="success"] { color: #1d714f; }
+.page-heading, .section-title {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.page-heading h1 { margin: 4px 0; font-size: 32px; }
+.page-heading p { margin: 0; }
+.columns { display: grid; grid-template-columns: minmax(290px, .75fr) minmax(0, 1.25fr); gap: 20px; align-items: start; margin-top: 22px; }
+.form-panel { position: sticky; top: 16px; }
+.objectives-list { display: grid; gap: 12px; margin-top: 20px; }
+.objective-card { padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: #fbfcfe; }
+.objective-card h3 { margin: 0; font-size: 16px; }
+.objective-card p { margin: 8px 0; color: var(--muted); font-size: 13px; }
+.meta { color: var(--muted); font-size: 11px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.actions button { min-height: 34px; padding: 7px 10px; font-size: 12px; }
+.footnote { margin-top: 22px; color: var(--muted); font-size: 12px; }
+footer { padding: 20px; text-align: center; color: #8492a2; font-size: 12px; }
+@media (max-width: 820px) {
+  .login-layout, .columns { grid-template-columns: 1fr; }
+  .login-layout { gap: 10px; }
+  .form-panel { position: static; }
+  .login-panel { max-width: none; }
+}
+@media (max-width: 520px) {
+  .shell { width: calc(100% - 24px); margin-top: 20px; }
+  .panel { padding: 17px; }
+  .topbar { padding: 12px 14px; }
+  .access-note { display: none; }
+  .page-heading { align-items: flex-start; flex-direction: column; }
+  .page-heading button { width: 100%; }
+}
