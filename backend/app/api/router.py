@@ -1,8 +1,10 @@
 from fastapi import APIRouter
 
 from backend.app.api.auth import router as auth_router
+from backend.app.api.children import router as children_router
 from backend.app.api.health import router as health_router
 
 api_router = APIRouter(prefix="/api/v1")
 api_router.include_router(health_router)
 api_router.include_router(auth_router)
+api_router.include_router(children_router)
