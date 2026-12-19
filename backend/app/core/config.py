@@ -11,7 +11,7 @@ class Settings(BaseSettings):
         "postgresql+asyncpg://englishlearning:dev-only-change-me"
         "@localhost:5432/englishlearning"
     )
-    cors_origins: str = "http://localhost:5173,http://localhost:4173"
+    cors_origins: str = "http://localhost:5173,http://localhost:4173,http://localhost:4180,http://127.0.0.1:4173,http://127.0.0.1:4180"
     phone_lookup_hmac_key: str | None = None
     phone_encryption_key: str | None = None
     otp_hash_pepper: str | None = None
