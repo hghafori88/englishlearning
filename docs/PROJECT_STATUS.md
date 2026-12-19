@@ -4,6 +4,8 @@
 **Current milestone:** Milestone 0 — Repository assessment / Milestone 2 — Initial infrastructure foundation  
 **Overall status:** IN PROGRESS
 
+**Latest verified backend CI:** PASS — commit `2ea31bd2245d207af7fd6a30754734d23ad5ff0f` (Ruff + 4 pytest cases). The workflow action upgrade is in commit `2dac89a9c9466a50f51b3256a44fd426522830b9`; that workflow revision is awaiting its own run.
+
 ## Verified repository facts
 
 - Repository: `hghafori88/englishlearning`
@@ -20,7 +22,7 @@
 |---|---|---|
 | 0. Repository assessment | PASS | Repository metadata and empty contents verified through GitHub |
 | 1. Technical specification | IN PROGRESS | Baseline PRD reconstruction and architecture notes being added |
-| 2. Infrastructure foundation | IN PROGRESS | FastAPI health foundation, Docker and CI definitions added; not yet executed |
+| 2. Infrastructure foundation | IN PROGRESS | FastAPI health foundation, Docker and CI definitions added; backend CI verified; Docker remains unbuilt |
 | 3. Backend domain APIs | NOT STARTED | Health endpoints only at this stage |
 | 4. Database implementation | NOT STARTED | PostgreSQL container defined; schema and migrations remain |
 | 5. AI platform | NOT STARTED | Provider contracts remain |
@@ -43,7 +45,7 @@
 
 ## Verification status
 
-No Python, Docker, Flutter, browser, or Xcode execution environment has been used in this repository session. Therefore builds and tests are **NOT VERIFIED** until CI or a local runner executes them.
+GitHub Actions executed Python 3.12.16 on Ubuntu: dependency installation PASS, Ruff PASS, and four pytest cases PASS. Docker, Flutter, browser, PostgreSQL service integration, and Xcode builds have not been executed and remain NOT VERIFIED. Direct container cloning was unavailable because this execution workspace could not resolve github.com; GitHub Actions provides the verified runner evidence.
 
 ## Blockers and dependencies
 
