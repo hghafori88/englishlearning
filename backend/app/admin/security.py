@@ -1,3 +1,4 @@
+import hashlib
 import hmac
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
@@ -72,8 +73,6 @@ class AdminAuthService:
         return value
 
     def _token_digest(self, token: str) -> str:
-        import hashlib
-
         return hmac.new(
             self._pepper().encode(),
             token.encode(),
