@@ -1,3 +1,5 @@
+from backend.app.models.admin_session import AdminSession
+from backend.app.models.admin_user import AdminUser
 from backend.app.models.child import Child
 from backend.app.models.consent import ConsentRecord
 from backend.app.models.learning_evidence import LearningEvidence
@@ -16,4 +18,6 @@ __all__ = [
     "LearningObjective",
     "LearningProgress",
     "LearningEvidence",
+    "AdminUser",
+    "AdminSession",
 ]
