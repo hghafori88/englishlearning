@@ -14,6 +14,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Hello! You found the greeting.'), findsOneWidget);
+    await tester.ensureVisible(find.text('Next activity'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Next activity'));
     await tester.pumpAndSettle();
 
