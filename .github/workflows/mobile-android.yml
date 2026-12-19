@@ -1,0 +1,45 @@
+name: Flutter Android CI
+
+on:
+  push:
+    branches: [main, "work/**"]
+    paths:
+      - "apps/mobile/**"
+      - "scripts/bootstrap_mobile.*"
+      - ".github/workflows/mobile-android.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/mobile/**"
+      - "scripts/bootstrap_mobile.*"
+      - ".github/workflows/mobile-android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2.23.0
+        with:
+          channel: stable
+          cache: true
+          pub-cache: true
+      - name: Generate Android and iOS platform wrappers
+        run: flutter create --platforms=android,ios --org com.englishlearning --project-name englishlearning_mobile --no-pub .
+      - name: Resolve packages
+        run: flutter pub get
+      - name: Format check
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: Static analysis
+        run: flutter analyze --fatal-infos
+      - name: Widget tests
+        run: flutter test --reporter expanded
+      - name: Android release build
+        run: flutter build apk --release
