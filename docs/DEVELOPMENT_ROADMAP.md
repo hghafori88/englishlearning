@@ -8,41 +8,46 @@ The roadmap is dependency-ordered. Parallel work should begin only after contrac
 - [x] Add FastAPI health endpoints and backend test foundation.
 - [x] Add Docker and CI definitions.
 - [x] Verify Ruff and backend tests in GitHub Actions.
-- [x] Apply first Alembic migration to PostgreSQL 16 in CI.
+- [x] Apply Alembic migrations to PostgreSQL 16 in CI.
 - [ ] Add Docker image build and full Compose smoke test.
 
 ## Phase B — Backend and data
-- [x] Add SQLAlchemy Parent, Child, and ConsentRecord models.
-- [x] Add initial Alembic migration and PostgreSQL CI validation.
-- [ ] Add cryptographic phone lookup/encryption services and key management abstraction.
-- [ ] Implement parent OTP authentication (provider abstraction; no fake SMS delivery).
-- [ ] Implement secure sessions, refresh, logout, and throttling.
-- [ ] Implement parent-child CRUD and ownership authorization.
-- [ ] Implement consent APIs and auditable revocation.
-- [ ] Implement curriculum, objectives, lessons, activities, stories, and content versioning.
-- [ ] Implement assessment events, mastery evidence, review scheduling, and progress.
-- [ ] Implement parent reporting, time controls, audit, export, and deletion workflows.
-- [ ] Add integration and tenant-isolation tests.
+- [x] Add Parent, Child, Consent, OTP Challenge, Parent Session models.
+- [x] Add initial Alembic migrations and PostgreSQL CI validation.
+- [x] Add phone HMAC lookup, phone encryption, OTP verifier and session digest primitives.
+- [x] Implement parent OTP challenge and session service with fail-closed SMS adapter.
+- [x] Implement parent-owned child profile APIs and consent history.
+- [x] Add negative cross-parent access tests.
+- [x] Add learning objectives, evidence ledger, progress state and deterministic review schedule.
+- [x] Add parent APIs for curriculum objectives, progress and due reviews.
+- [ ] Add cryptographic KMS/secret management and key rotation.
+- [ ] Integrate a real SMS delivery provider.
+- [ ] Implement activity delivery and trusted assessment endpoints.
+- [ ] Implement parent reports, time controls, audit, export and deletion workflows.
+- [ ] Add full data export/deletion and retention tests.
 
 ## Phase C — AI and learning science
-- [ ] Define provider-neutral ASR, TTS, LLM, pronunciation, and optional embedding contracts in code.
-- [ ] Add deterministic local adapters for automated tests.
-- [ ] Add provider configuration, budgets, timeouts, retries, and usage accounting.
-- [ ] Implement safe, bounded conversational teaching.
+- [x] Define provider-neutral ASR, TTS, LLM, and pronunciation contracts.
+- [x] Add timeout handling, usage hook and deterministic tests for provider availability/failure.
+- [ ] Implement persistent AI usage/cost accounting and budget enforcement.
+- [ ] Integrate and validate at least one real AI provider.
+- [ ] Implement safety filters and controlled conversational teaching.
 - [ ] Implement learning memory with purpose limitation and parent controls.
-- [ ] Implement adaptive review and evidence-based skill progression.
+- [ ] Calibrate mastery and review policies using specialist review and pilot evidence.
 
 ## Phase D — User applications
-- [ ] Build Flutter child experience for Android and iOS.
-- [ ] Implement content-first activities that remain usable without AI.
+- [x] Add Flutter child app starter with offline touch-based practice.
+- [ ] Verify Flutter analysis, widget tests and Android release build in CI.
+- [ ] Verify iOS no-code-sign build on macOS/Xcode.
 - [ ] Build Persian RTL parent web application.
 - [ ] Build access-controlled administration web application.
-- [ ] Integrate all applications with the versioned API.
+- [ ] Integrate apps with the versioned backend API.
+- [ ] Add child-safe audio recording/playback and permissions.
 
 ## Phase E — Release readiness
 - [ ] Add end-to-end tests for parent and child journeys.
-- [ ] Run security, privacy, dependency, and performance reviews.
-- [ ] Verify Android release build.
-- [ ] Verify iOS build on macOS/Xcode.
-- [ ] Prepare staging deployment, backup, monitoring, and rollback.
+- [ ] Run security, privacy, dependency and performance reviews.
+- [ ] Verify reproducible Android release build and signing setup.
+- [ ] Verify iOS release build and signing setup.
+- [ ] Prepare staging deployment, backup, monitoring and rollback.
 - [ ] Complete release report with explicit PASS/FAIL/BLOCKED/NOT VERIFIED statuses.
