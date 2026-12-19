@@ -15,7 +15,6 @@ from backend.app.ai.contracts import (
     TTSProvider,
     TTSRequest,
     TTSResult,
-    UsageMetrics,
     UsageRecorder,
 )
 
