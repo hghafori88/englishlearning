@@ -6,14 +6,18 @@ on:
     paths:
       - "backend/**"
       - "pyproject.toml"
+      - "alembic.ini"
       - "Dockerfile"
+      - "docker-compose.yml"
       - ".github/workflows/backend-ci.yml"
   pull_request:
     branches: [main]
     paths:
       - "backend/**"
       - "pyproject.toml"
+      - "alembic.ini"
       - "Dockerfile"
+      - "docker-compose.yml"
       - ".github/workflows/backend-ci.yml"
   workflow_dispatch:
 
@@ -23,6 +27,22 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: postgresql+asyncpg://englishlearning:ci-only-password@localhost:5432/englishlearning
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: englishlearning
+          POSTGRES_USER: englishlearning
+          POSTGRES_PASSWORD: ci-only-password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U englishlearning -d englishlearning"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -31,6 +51,10 @@ jobs:
           cache: pip
       - name: Install project and development dependencies
         run: python -m pip install --upgrade pip && pip install -e ".[dev]"
+      - name: Apply database migrations
+        run: alembic upgrade head
+      - name: Confirm migration revision
+        run: alembic current
       - name: Ruff
         run: ruff check backend
       - name: Pytest
