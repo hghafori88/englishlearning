@@ -1,7 +1,6 @@
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
-
 AI_OPERATION = Literal["asr", "tts", "llm", "pronunciation"]
 
 
@@ -97,4 +96,9 @@ class PronunciationProvider(Protocol):
 
 
 class UsageRecorder(Protocol):
-    async def record(self, operation: AI_OPERATION, metrics: UsageMetrics, latency_ms: int) -> None: ...
+    async def record(
+        self,
+        operation: AI_OPERATION,
+        metrics: UsageMetrics,
+        latency_ms: int,
+    ) -> None: ...
