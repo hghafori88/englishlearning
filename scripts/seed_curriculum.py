@@ -2,10 +2,10 @@ import asyncio
 import json
 from pathlib import Path
 
-from sqlalchemy import select
-
 from backend.app.db.session import get_session_factory
 from backend.app.models import LearningObjective
+
+from sqlalchemy import select
 
 
 async def seed_curriculum() -> None:
