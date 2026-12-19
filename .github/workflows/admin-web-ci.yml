@@ -1,0 +1,30 @@
+name: Admin Web CI
+
+on:
+  push:
+    branches: [main, "work/**"]
+    paths:
+      - "apps/admin-web/**"
+      - ".github/workflows/admin-web-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "apps/admin-web/**"
+      - ".github/workflows/admin-web-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  admin-web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/admin-web
+    steps:
+      - uses: actions/checkout@v7
+      - name: Node runtime
+        run: node --version && npm --version
+      - name: API client and syntax tests
+        run: npm test && npm run check
