@@ -8,14 +8,14 @@ from sqlalchemy import func, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from backend.app.auth.crypto import (
+    encrypt_phone,
     generate_otp_code,
     generate_session_token,
+    normalize_e164_phone,
     otp_verifier_digest,
     phone_lookup_digest,
     session_token_digest,
     verify_otp_code,
-    encrypt_phone,
-    normalize_e164_phone,
 )
 from backend.app.auth.providers import OtpDeliveryProvider
 from backend.app.core.config import Settings
@@ -77,7 +77,7 @@ class AuthService:
     def _required_secret(self, attribute: str) -> str:
         value = getattr(self.settings, attribute, None)
         if not value:
-            raise AuthConfigurationError(f"Authentication setting {attribute} is not configured.")
+            raise AuthConfigurationError(\n                f"Authentication setting {attribute} is not configured."\n            )
         if len(value) < 32 and attribute != "phone_encryption_key":
             raise AuthConfigurationError(f"Authentication setting {attribute} is too short.")
         return value
@@ -145,7 +145,12 @@ class AuthService:
             resend_after_seconds=60,
         )
 
-    async def verify_otp(self, phone_number: str, challenge_id: UUID, code: str) -> AuthSessionResult:
+    async def verify_otp(
+        self,
+        phone_number: str,
+        challenge_id: UUID,
+        code: str,
+    ) -> AuthSessionResult:
         normalized, phone_hash = self._phone_hash(phone_number)
         otp_pepper = self._required_secret("otp_hash_pepper")
         session_pepper = self._required_secret("session_hash_pepper")
