@@ -1,0 +1,74 @@
+[
+  {
+    "code": "VOC-GREET-001",
+    "title": "Simple greetings",
+    "description": "Understand and use hello, hi, goodbye, and simple responses.",
+    "skill": "vocabulary",
+    "age_band": "6-8",
+    "level": "pre_a1",
+    "sequence_order": 10
+  },
+  {
+    "code": "LIST-GREET-001",
+    "title": "Understand greetings",
+    "description": "Recognize common greetings in short, slow spoken exchanges.",
+    "skill": "listening",
+    "age_band": "6-8",
+    "level": "pre_a1",
+    "sequence_order": 20
+  },
+  {
+    "code": "SPEAK-NAME-001",
+    "title": "Say your name",
+    "description": "Use a guided pattern such as 'My name is ...' with optional touch-based support.",
+    "skill": "speaking",
+    "age_band": "6-8",
+    "level": "pre_a1",
+    "sequence_order": 30
+  },
+  {
+    "code": "VOC-COLOR-001",
+    "title": "Basic colors",
+    "description": "Understand and identify red, blue, yellow, and green in familiar contexts.",
+    "skill": "vocabulary",
+    "age_band": "6-8",
+    "level": "pre_a1",
+    "sequence_order": 40
+  },
+  {
+    "code": "LIST-COLOR-001",
+    "title": "Listen for colors",
+    "description": "Select a matching color after hearing a short spoken prompt.",
+    "skill": "listening",
+    "age_band": "6-8",
+    "level": "pre_a1",
+    "sequence_order": 50
+  },
+  {
+    "code": "PHON-LETTER-S-001",
+    "title": "Hear the initial /s/ sound",
+    "description": "Notice the initial /s/ sound in familiar words such as sun and sock.",
+    "skill": "phonics",
+    "age_band": "6-8",
+    "level": "pre_a1",
+    "sequence_order": 60
+  },
+  {
+    "code": "VOC-ANIMAL-001",
+    "title": "Common animals",
+    "description": "Recognize a small starter set of familiar animal words.",
+    "skill": "vocabulary",
+    "age_band": "6-8",
+    "level": "pre_a1",
+    "sequence_order": 70
+  },
+  {
+    "code": "SENT-PATTERN-001",
+    "title": "Build a simple sentence",
+    "description": "Arrange familiar words into a short supported sentence pattern.",
+    "skill": "sentence_building",
+    "age_band": "6-8",
+    "level": "pre_a1",
+    "sequence_order": 80
+  }
+]
