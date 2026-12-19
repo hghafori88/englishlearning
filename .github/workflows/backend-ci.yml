@@ -3,8 +3,18 @@ name: Backend CI
 on:
   push:
     branches: [main, "work/**"]
+    paths:
+      - "backend/**"
+      - "pyproject.toml"
+      - "Dockerfile"
+      - ".github/workflows/backend-ci.yml"
   pull_request:
     branches: [main]
+    paths:
+      - "backend/**"
+      - "pyproject.toml"
+      - "Dockerfile"
+      - ".github/workflows/backend-ci.yml"
   workflow_dispatch:
 
 permissions:
