@@ -34,8 +34,10 @@ def test_phone_encryption_round_trips_and_rejects_tampering() -> None:
     key = Fernet.generate_key().decode("ascii")
     ciphertext = encrypt_phone("+491701234567", key)
     assert decrypt_phone(ciphertext, key) == "+491701234567"
+    tampered_char = "A" if ciphertext[10] != "A" else "B"
+    tampered = f"{ciphertext[:10]}{tampered_char}{ciphertext[11:]}"
     with pytest.raises(EncryptionError):
-        decrypt_phone(ciphertext[:10] + ("A" if ciphertext[10] != "A" else "B") + ciphertext[11:], key)
+        decrypt_phone(tampered, key)
 
 
 def test_otp_verifier_is_bound_to_phone_and_challenge() -> None:
