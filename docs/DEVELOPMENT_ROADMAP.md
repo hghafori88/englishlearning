@@ -1,27 +1,31 @@
 # Development Roadmap
 
-The roadmap is ordered by dependency. Parallel work is appropriate only after module contracts are stable.
+The roadmap is dependency-ordered. Parallel work should begin only after contracts between modules are stable.
 
 ## Phase A — Foundation
 - [x] Assess repository and permissions.
 - [x] Initialize version control and baseline project structure.
-- [x] Add FastAPI health endpoints and a backend test foundation.
+- [x] Add FastAPI health endpoints and backend test foundation.
 - [x] Add Docker and CI definitions.
-- [x] Execute backend CI; Ruff and all four backend tests pass.
-- [ ] Complete architecture, API, database, AI, curriculum, and privacy specifications.
+- [x] Verify Ruff and backend tests in GitHub Actions.
+- [x] Apply first Alembic migration to PostgreSQL 16 in CI.
+- [ ] Add Docker image build and full Compose smoke test.
 
 ## Phase B — Backend and data
-- [ ] Add SQLAlchemy models and Alembic migrations.
+- [x] Add SQLAlchemy Parent, Child, and ConsentRecord models.
+- [x] Add initial Alembic migration and PostgreSQL CI validation.
+- [ ] Add cryptographic phone lookup/encryption services and key management abstraction.
 - [ ] Implement parent OTP authentication (provider abstraction; no fake SMS delivery).
-- [ ] Implement parent-child ownership and role authorization.
-- [ ] Implement child profiles and consent records.
+- [ ] Implement secure sessions, refresh, logout, and throttling.
+- [ ] Implement parent-child CRUD and ownership authorization.
+- [ ] Implement consent APIs and auditable revocation.
 - [ ] Implement curriculum, objectives, lessons, activities, stories, and content versioning.
 - [ ] Implement assessment events, mastery evidence, review scheduling, and progress.
 - [ ] Implement parent reporting, time controls, audit, export, and deletion workflows.
 - [ ] Add integration and tenant-isolation tests.
 
 ## Phase C — AI and learning science
-- [ ] Define provider-neutral ASR, TTS, LLM, pronunciation, and embedding contracts.
+- [ ] Define provider-neutral ASR, TTS, LLM, pronunciation, and optional embedding contracts in code.
 - [ ] Add deterministic local adapters for automated tests.
 - [ ] Add provider configuration, budgets, timeouts, retries, and usage accounting.
 - [ ] Implement safe, bounded conversational teaching.
