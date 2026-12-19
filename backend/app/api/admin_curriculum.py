@@ -109,7 +109,7 @@ async def update_objective(
     if objective is None:
         raise HTTPException(status_code=404, detail="Learning objective not found.")
 
-    for field, value in payload.model_dump(exclude_unset=True).items():
+    for field, value in payload.model_dump(exclude_unset=True, exclude_none=True).items():
         setattr(objective, field, value)
 
     await session.commit()
