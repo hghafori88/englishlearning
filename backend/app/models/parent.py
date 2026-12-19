@@ -41,6 +41,7 @@ class Parent(Base):
     )
 
     sessions: Mapped[list[ParentSession]] = relationship(
+        back_populates="parent",
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
