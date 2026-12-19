@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     phone_encryption_key: str | None = None
     otp_hash_pepper: str | None = None
     session_hash_pepper: str | None = None
+    admin_session_hash_pepper: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=".env",
