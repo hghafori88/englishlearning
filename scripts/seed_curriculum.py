@@ -9,7 +9,12 @@ from backend.app.models import LearningObjective
 
 
 async def seed_curriculum() -> None:
-    seed_file = Path(__file__).resolve().parents[1] / "curriculum" / "seed" / "initial_objectives.json"
+    seed_file = (
+        Path(__file__).resolve().parents[1]
+        / "curriculum"
+        / "seed"
+        / "initial_objectives.json"
+    )
     objectives = json.loads(seed_file.read_text(encoding="utf-8"))
 
     async with get_session_factory()() as session:
