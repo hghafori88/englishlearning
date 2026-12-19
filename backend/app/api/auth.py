@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, HTTPException, status
@@ -16,6 +17,7 @@ from backend.app.auth.service import (
 )
 
 router = APIRouter(prefix="/auth", tags=["authentication"])
+AuthServiceDep = Annotated[AuthService, Depends(get_auth_service)]
 
 
 class OtpRequest(BaseModel):
@@ -63,7 +65,7 @@ class AuthSessionResponse(BaseModel):
 )
 async def request_otp(
     payload: OtpRequest,
-    service: AuthService = Depends(get_auth_service),
+    service: AuthServiceDep,
 ) -> OtpRequestResponse:
     try:
         result = await service.request_otp(payload.phone_number)
@@ -85,7 +87,7 @@ async def request_otp(
 @router.post("/otp/verify", response_model=AuthSessionResponse)
 async def verify_otp(
     payload: OtpVerifyRequest,
-    service: AuthService = Depends(get_auth_service),
+    service: AuthServiceDep,
 ) -> AuthSessionResponse:
     try:
         result = await service.verify_otp(
@@ -109,8 +111,8 @@ async def verify_otp(
 
 @router.post("/logout", status_code=status.HTTP_204_NO_CONTENT)
 async def logout(
-    authorization: str = Header(..., alias="Authorization"),
-    service: AuthService = Depends(get_auth_service),
+    authorization: Annotated[str, Header(alias="Authorization")],
+    service: AuthServiceDep,
 ) -> None:
     scheme, _, token = authorization.partition(" ")
     if scheme.lower() != "bearer" or not token:
