@@ -12,6 +12,7 @@ from backend.app.db.base import Base
 
 if TYPE_CHECKING:
     from backend.app.models.child import Child
+    from backend.app.models.parent_session import ParentSession
 
 
 class Parent(Base):
@@ -35,6 +36,11 @@ class Parent(Base):
 
     children: Mapped[list[Child]] = relationship(
         back_populates="parent",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+
+    sessions: Mapped[list[ParentSession]] = relationship(
         cascade="all, delete-orphan",
         passive_deletes=True,
     )
