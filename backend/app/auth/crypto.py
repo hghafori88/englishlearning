@@ -19,7 +19,13 @@ class EncryptionError(ValueError):
 
 
 def normalize_e164_phone(phone: str) -> str:
-    normalized = phone.strip().replace(" ", "").replace("-", "").replace("(", "").replace(")", "")
+    normalized = (
+        phone.strip()
+        .replace(" ", "")
+        .replace("-", "")
+        .replace("(", "")
+        .replace(")", "")
+    )
     if not _PHONE_PATTERN.fullmatch(normalized):
         raise PhoneFormatError("Phone number must be provided in E.164 format.")
     return normalized
@@ -29,13 +35,14 @@ def phone_lookup_digest(phone: str, secret: str) -> str:
     if len(secret) < 32:
         raise ValueError("Phone lookup HMAC secret must contain at least 32 characters.")
     normalized = normalize_e164_phone(phone)
-    return hmac.new(secret.encode("utf-8"), normalized.encode("utf-8"), hashlib.sha256).hexdigest()
+    return hmac.new(secret.encode(), normalized.encode("utf-8"), hashlib.sha256).hexdigest()
 
 
 def encrypt_phone(phone: str, encryption_key: str) -> str:
     normalized = normalize_e164_phone(phone)
     try:
-        return Fernet(encryption_key.encode("ascii")).encrypt(normalized.encode("utf-8")).decode("ascii")
+        encrypted = Fernet(encryption_key.encode("ascii")).encrypt(normalized.encode())
+        return encrypted.decode("ascii")
     except (ValueError, UnicodeEncodeError) as exc:
         raise ValueError("PHONE_ENCRYPTION_KEY must be a valid Fernet key.") from exc
 
