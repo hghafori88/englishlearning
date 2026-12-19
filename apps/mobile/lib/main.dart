@@ -371,9 +371,10 @@ class _PracticePageState extends State<PracticePage> {
             constraints: const BoxConstraints(maxWidth: 620),
             child: Padding(
               padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                   Text(
                     'ACTIVITY ${_questionIndex + 1} OF ${_questions.length}',
                     style: const TextStyle(
@@ -474,7 +475,7 @@ class _PracticePageState extends State<PracticePage> {
                         ),
                       ),
                     ),
-                    const Spacer(),
+                    const SizedBox(height: 18),
                     if (isCorrect)
                       FilledButton(
                         onPressed: _continue,
@@ -490,8 +491,9 @@ class _PracticePageState extends State<PracticePage> {
                         child: const Text('Try again'),
                       ),
                   ] else
-                    const Spacer(),
-                ],
+                    const SizedBox(height: 18),
+                  ],
+                ),
               ),
             ),
           ),
