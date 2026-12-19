@@ -1,4 +1,5 @@
 from collections.abc import Iterator
+from datetime import datetime, timedelta, timezone
 
 import pytest
 from sqlalchemy import create_engine, event
@@ -6,7 +7,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from backend.app.db.base import Base
-from backend.app.models import Child, ConsentRecord, Parent
+from backend.app.models import Child, ConsentRecord, OtpChallenge, Parent, ParentSession
 
 
 @pytest.fixture
@@ -81,6 +82,51 @@ def test_phone_lookup_hash_must_be_unique(db_session: Session) -> None:
             Parent(phone_lookup_hash="c" * 64, phone_ciphertext="encrypted-a"),
             Parent(phone_lookup_hash="c" * 64, phone_ciphertext="encrypted-b"),
         ]
+    )
+    with pytest.raises(IntegrityError):
+        db_session.commit()
+    db_session.rollback()
+
+def test_otp_challenge_stores_verifier_and_has_expiry(db_session: Session) -> None:
+    challenge = OtpChallenge(
+        phone_lookup_hash="d" * 64,
+        code_verifier_hash="e" * 64,
+        expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),
+    )
+    db_session.add(challenge)
+    db_session.commit()
+
+    assert challenge.id is not None
+    assert challenge.code_verifier_hash == "e" * 64
+    assert challenge.consumed_at is None
+    assert challenge.failed_attempts == 0
+
+
+def test_parent_session_stores_token_digest_and_can_be_revoked(db_session: Session) -> None:
+    parent = Parent(phone_lookup_hash="f" * 64, phone_ciphertext="ciphertext")
+    session_record = ParentSession(
+        parent=parent,
+        token_lookup_hash="1" * 64,
+        expires_at=datetime.now(timezone.utc) + timedelta(days=14),
+    )
+    db_session.add(session_record)
+    db_session.commit()
+
+    assert session_record.parent_id == parent.id
+    assert session_record.revoked_at is None
+    session_record.revoked_at = datetime.now(timezone.utc)
+    db_session.commit()
+    assert session_record.revoked_at is not None
+
+
+def test_otp_challenge_rejects_more_than_five_failed_attempts(db_session: Session) -> None:
+    db_session.add(
+        OtpChallenge(
+            phone_lookup_hash="2" * 64,
+            code_verifier_hash="3" * 64,
+            expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),
+            failed_attempts=6,
+        )
     )
     with pytest.raises(IntegrityError):
         db_session.commit()
