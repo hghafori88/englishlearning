@@ -21,26 +21,39 @@
 - PostgreSQL 16 in CI; local Compose definition uses PostgreSQL 16.
 - REST API prefix: `/api/v1`.
 - UTC timestamps in storage; localized Persian calendar formatting in presentation only.
-- React + TypeScript + Vite remains the proposed web baseline, to be fixed when web implementation begins.
-- GitHub Actions is the backend verification environment at this stage.
+- Flutter native runner directories are generated via `flutter create` by scripts/CI to keep generated platform boilerplate out of the source increment.
+- Parent/admin web framework choice remains open; select a responsive RTL-first implementation before web coding.
+- GitHub Actions is the backend and mobile verification environment.
 - Secrets are supplied only via environment/secret stores, never committed.
 
 ## ADR-010 — Parent phone identity storage
 
-**Status:** ACCEPTED AS DATA MODEL; CRYPTO IMPLEMENTATION PENDING.
+**Status:** ACCEPTED AS DATA MODEL; CRYPTO IMPLEMENTATION PARTIAL.
 
-The Parent record stores a unique `phone_lookup_hash` and a `phone_ciphertext`, not a plaintext phone number. The intended implementation is a keyed digest for exact lookup and authenticated encryption for recovery/communications where required. Keys must be managed outside the database using a secret manager or KMS-backed strategy, with rotation and environment separation. No cryptographic helper, key lifecycle, or OTP service is implemented yet; do not create real parent records until those controls exist.
+The Parent record stores a unique `phone_lookup_hash` and a `phone_ciphertext`, not a plaintext phone number. The intended implementation uses a keyed digest for exact lookup and Fernet authenticated encryption for storage. Secrets are environment-configured. Managed KMS/secret storage, rotation, incident recovery and operational key controls are not implemented; do not enable real parent accounts until those controls are in place.
 
 ## ADR-011 — Consent is bound to the owning parent-child pair
 
 **Status:** ACCEPTED AND SCHEMA-IMPLEMENTED.
 
-Consent rows include both child_id and parent_id and reference a unique (id, parent_id) pair on the child record. This prevents a different parent from registering consent against that child at the relational layer. Application authorization and consent APIs are still required.
+Consent rows include both child_id and parent_id and reference a unique (id, parent_id) pair on the child record. This prevents a different parent from registering consent against that child at the relational layer. Application APIs and negative ownership tests are implemented.
 
-## Open decisions (not blockers for foundational work)
+## ADR-012 — Learning mastery requires independent evidence
+
+**Status:** IMPLEMENTED AS INITIAL PILOT RULE.
+
+The first mastery gate requires at least three server-evaluated repeated-success events, one delayed-recall pass, and one transfer pass. Completion, points, and one correct answer are not enough. These thresholds are engineering defaults for pilot evaluation, not a validated psychometric measure.
+
+## ADR-013 — AI providers fail closed when unavailable
+
+**Status:** IMPLEMENTED.
+
+The AI Gateway exposes provider protocols and a missing-provider implementation that raises an availability error. It does not generate synthetic production content when credentials or a provider are absent. Persistent budgets and safety moderation remain pending.
+
+## Open decisions
 
 - SMS/OTP provider and delivery-region constraints.
 - Concrete ASR, TTS, LLM, and pronunciation assessment providers.
 - Object storage provider for audio/content assets.
-- Production hosting, monitoring, and backup service.
+- Production hosting, monitoring, backups and managed secrets.
 - Analytics and crash-reporting providers, subject to privacy review.
