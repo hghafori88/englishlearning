@@ -18,21 +18,59 @@ This repository was initialized from an empty GitHub repository on 2026-12-20. T
 
 ## Repository layout
 
-The repository is being organized as a monorepo:
-
-- `backend/` — API, domain modules, persistence, migrations, tests.
-- `apps/mobile/` — Flutter child application.
-- `apps/parent-web/` — parent web application.
-- `apps/admin-web/` — administration application.
-- `ai/` — provider gateway and AI orchestration.
-- `curriculum/` — versioned learning objectives and content.
-- `infrastructure/` — local development and deployment assets.
+- `backend/` — API, domain modules, persistence, and tests.
+- `apps/mobile/` — planned Flutter child application.
+- `apps/parent-web/` — planned parent web application.
+- `apps/admin-web/` — planned administration application.
+- `ai/` — planned provider gateway and AI orchestration.
+- `curriculum/` — planned versioned learning objectives and content.
+- `infrastructure/` — deployment and operations assets.
 - `docs/` — product, architecture, security, testing, and operational documentation.
 
-## Development status
+## Current implementation boundary
 
-See [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) for verified progress and blockers. A repository commit is not evidence that the application builds or passes tests; those statuses are recorded only after execution in a suitable environment.
+The current codebase contains only a minimal FastAPI bootstrap: root metadata, liveness, PostgreSQL readiness, configuration, and two initial tests. Authentication, child profiles, curriculum APIs, learning engine, AI providers, Flutter, and web apps have not yet been implemented. Follow [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) and [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
 
-## Local development
+## Local backend development
 
-Setup instructions will be added with the backend and application foundations. Never commit real credentials. Use the checked-in `.env.example` as a template only.
+Requirements: Python 3.12 or newer. PostgreSQL is optional for the liveness tests and required for the readiness endpoint.
+
+### Windows PowerShell
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+Copy-Item .env.example .env
+python -m pip install --upgrade pip
+pip install -e ".[dev]"
+ruff check backend
+pytest
+```
+
+If PowerShell blocks activation, use the Python executable directly: `.\.venv\Scripts\python.exe -m pytest`.
+
+### macOS / Linux
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+cp .env.example .env
+python -m pip install --upgrade pip
+pip install -e ".[dev]"
+ruff check backend
+pytest
+```
+
+### Run API and PostgreSQL with Docker Compose
+
+```bash
+docker compose up --build
+```
+
+On Windows PowerShell, the same command is `docker compose up --build`. The API listens at `http://localhost:8000`; liveness is available at `/api/v1/health/live`, and readiness at `/api/v1/health/ready`.
+
+The Compose password is explicitly development-only. Do not reuse it outside a local environment or expose the Compose database port to an untrusted network.
+
+## Git workflow
+
+Bootstrap work is being developed on `work/bootstrap-foundation`; `main` is kept as the initialized baseline. Changes should be reviewed and merged by pull request after CI and code review.
