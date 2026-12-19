@@ -77,6 +77,4 @@ async def test_gateway_enforces_provider_timeout() -> None:
 def test_gateway_rejects_empty_llm_request() -> None:
     gateway = AIGateway()
     with pytest.raises(ValueError):
-        import asyncio
-
         asyncio.run(gateway.complete(LLMRequest(messages=())))
