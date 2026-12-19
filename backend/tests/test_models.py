@@ -1,5 +1,5 @@
 from collections.abc import Iterator
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import create_engine, event
@@ -91,7 +91,7 @@ def test_otp_challenge_stores_verifier_and_has_expiry(db_session: Session) -> No
     challenge = OtpChallenge(
         phone_lookup_hash="d" * 64,
         code_verifier_hash="e" * 64,
-        expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),
+        expires_at=datetime.now(UTC) + timedelta(minutes=5),
     )
     db_session.add(challenge)
     db_session.commit()
@@ -107,14 +107,14 @@ def test_parent_session_stores_token_digest_and_can_be_revoked(db_session: Sessi
     session_record = ParentSession(
         parent=parent,
         token_lookup_hash="1" * 64,
-        expires_at=datetime.now(timezone.utc) + timedelta(days=14),
+        expires_at=datetime.now(UTC) + timedelta(days=14),
     )
     db_session.add(session_record)
     db_session.commit()
 
     assert session_record.parent_id == parent.id
     assert session_record.revoked_at is None
-    session_record.revoked_at = datetime.now(timezone.utc)
+    session_record.revoked_at = datetime.now(UTC)
     db_session.commit()
     assert session_record.revoked_at is not None
 
@@ -124,7 +124,7 @@ def test_otp_challenge_rejects_more_than_five_failed_attempts(db_session: Sessio
         OtpChallenge(
             phone_lookup_hash="2" * 64,
             code_verifier_hash="3" * 64,
-            expires_at=datetime.now(timezone.utc) + timedelta(minutes=5),
+            expires_at=datetime.now(UTC) + timedelta(minutes=5),
             failed_attempts=6,
         )
     )
