@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-api-base="http://localhost:8000/api/v1">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#263a59">
+    <meta name="description" content="پنل مدیریت محتوای آموزش انگلیسی">
+    <title>مدیریت محتوا | English Learning</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#">
+        <span class="brand-icon" aria-hidden="true">EL</span>
+        <span><strong>English Learning</strong><small>مدیریت محتوا</small></span>
+      </a>
+      <span class="access-note">دسترسی محدود مدیران مجاز</span>
+    </header>
+
+    <main class="shell">
+      <section id="login-view" class="login-layout">
+        <div class="login-intro">
+          <span class="eyebrow">Content workspace</span>
+          <h1>مدیریت محتوای آموزشی</h1>
+          <p>
+            هدف‌های یادگیری نسخه اول را تعریف، ویرایش و بایگانی کنید.
+            دسترسی فقط از طریق حساب مدیریتی ایجادشده در محیط سرور امکان‌پذیر است.
+          </p>
+        </div>
+        <section class="panel login-panel">
+          <h2>ورود مدیر</h2>
+          <form id="login-form" class="form">
+            <label for="username">نام کاربری</label>
+            <input id="username" name="username" autocomplete="username" required minlength="3">
+            <label for="password">گذرواژه</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button class="primary" type="submit">ورود امن</button>
+          </form>
+          <p id="login-message" class="message" role="status" aria-live="polite"></p>
+        </section>
+      </section>
+
+      <section id="admin-view" hidden>
+        <div class="page-heading">
+          <div>
+            <span class="eyebrow">مدیریت برنامه درسی</span>
+            <h1>هدف‌های یادگیری</h1>
+            <p class="muted">محتوای فعال در اپ کودک و پنل والدین قابل مشاهده خواهد بود.</p>
+          </div>
+          <button id="logout-button" class="secondary" type="button">خروج</button>
+        </div>
+
+        <p id="app-message" class="message" role="status" aria-live="polite"></p>
+
+        <div class="columns">
+          <section class="panel form-panel">
+            <span class="eyebrow">هدف آموزشی جدید</span>
+            <h2>تعریف هدف</h2>
+            <form id="objective-form" class="form">
+              <label for="objective-code">کد یکتا</label>
+              <input id="objective-code" name="code" pattern="[A-Z0-9][A-Z0-9_-]+" maxlength="64" required placeholder="VOC-FOOD-001" dir="ltr">
+              <label for="objective-title">عنوان</label>
+              <input id="objective-title" name="title" maxlength="160" required>
+              <label for="objective-description">شرح هدف</label>
+              <textarea id="objective-description" name="description" maxlength="4000" rows="4" required></textarea>
+              <label for="objective-skill">مهارت</label>
+              <select id="objective-skill" name="skill">
+                <option value="vocabulary">واژگان</option>
+                <option value="listening">شنیداری</option>
+                <option value="speaking">گفتاری</option>
+                <option value="phonics">آواشناسی</option>
+                <option value="sentence_building">جمله‌سازی</option>
+                <option value="reading">خواندن</option>
+              </select>
+              <label for="objective-level">سطح</label>
+              <select id="objective-level" name="level">
+                <option value="pre_a1">Pre-A1</option>
+                <option value="a1">A1</option>
+              </select>
+              <label for="objective-order">ترتیب نمایش</label>
+              <input id="objective-order" name="sequence_order" type="number" min="0" max="10000" value="10" required>
+              <button class="primary" type="submit">ثبت هدف</button>
+            </form>
+          </section>
+
+          <section class="panel list-panel">
+            <div class="section-title">
+              <div><span class="eyebrow">Curriculum catalog</span><h2>فهرست هدف‌ها</h2></div>
+              <button id="refresh-button" class="secondary" type="button">بروزرسانی</button>
+            </div>
+            <div id="objectives-list" class="objectives-list">
+              <p class="muted">برای مشاهده فهرست وارد شوید.</p>
+            </div>
+          </section>
+        </div>
+        <p class="footnote">
+          گذرواژه و توکن نشست در localStorage ذخیره نمی‌شوند. با تازه‌سازی صفحه، ورود مجدد لازم است.
+          کلیدها و تنظیمات AI از این پنل مدیریت نمی‌شوند و باید در secret manager محیط اجرا نگهداری شوند.
+        </p>
+      </section>
+    </main>
+    <footer>نسخه مدیریتی اولیه · مدیریت هدف‌های آموزشی</footer>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
