@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 from datetime import datetime
+from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
 from sqlalchemy import Boolean, CheckConstraint, DateTime, String, func, true
@@ -6,6 +9,9 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.types import Uuid
 
 from backend.app.db.base import Base
+
+if TYPE_CHECKING:
+    from backend.app.models.admin_session import AdminSession
 
 
 class AdminUser(Base):
@@ -35,7 +41,7 @@ class AdminUser(Base):
         onupdate=func.now(),
     )
 
-    sessions: Mapped[list["AdminSession"]] = relationship(
+    sessions: Mapped[list[AdminSession]] = relationship(
         back_populates="admin_user",
         cascade="all, delete-orphan",
         passive_deletes=True,
