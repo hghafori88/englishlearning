@@ -1,6 +1,7 @@
+from uuid import uuid4
+
 import pytest
 from cryptography.fernet import Fernet
-from uuid import uuid4
 
 from backend.app.auth.crypto import (
     EncryptionError,
