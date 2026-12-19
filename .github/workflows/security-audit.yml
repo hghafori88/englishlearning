@@ -46,8 +46,7 @@ jobs:
         working-directory: ${{ matrix.directory }}
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
+      - name: Node runtime
+        run: node --version && npm --version
       - name: Run frontend API client tests and syntax checks
         run: npm test && npm run check
