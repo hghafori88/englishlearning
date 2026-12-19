@@ -117,4 +117,10 @@ async def logout(
     scheme, _, token = authorization.partition(" ")
     if scheme.lower() != "bearer" or not token:
         raise HTTPException(status_code=401, detail="Bearer token required.")
-    await service.revoke_session(token)
+    try:
+        await service.revoke_session(token)
+    except AuthConfigurationError as exc:
+        raise HTTPException(
+            status_code=503,
+            detail="Authentication is not configured.",
+        ) from exc
