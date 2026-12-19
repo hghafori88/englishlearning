@@ -1,5 +1,3 @@
-from datetime import UTC
-from datetime import datetime
 from uuid import UUID
 
 import pytest
@@ -15,7 +13,7 @@ from backend.app.auth.service import (
 )
 from backend.app.core.config import Settings
 from backend.app.db.base import Base
-from backend.app.models import OtpChallenge, Parent, ParentSession
+from backend.app.models import Parent, ParentSession
 
 
 class CapturingOtpProvider:
