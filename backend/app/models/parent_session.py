@@ -1,11 +1,17 @@
+from __future__ import annotations
+
 from datetime import datetime
+from typing import TYPE_CHECKING
 from uuid import UUID, uuid4
 
 from sqlalchemy import DateTime, ForeignKey, Index, String, func
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 from sqlalchemy.types import Uuid
 
 from backend.app.db.base import Base
+
+if TYPE_CHECKING:
+    from backend.app.models.parent import Parent
 
 
 class ParentSession(Base):
@@ -27,3 +33,5 @@ class ParentSession(Base):
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
+
+    parent: Mapped[Parent] = relationship(back_populates="sessions")
