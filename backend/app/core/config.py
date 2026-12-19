@@ -12,6 +12,10 @@ class Settings(BaseSettings):
         "@localhost:5432/englishlearning"
     )
     cors_origins: str = "http://localhost:5173,http://localhost:4173"
+    phone_lookup_hmac_key: str | None = None
+    phone_encryption_key: str | None = None
+    otp_hash_pepper: str | None = None
+    session_hash_pepper: str | None = None
 
     model_config = SettingsConfigDict(
         env_file=".env",
