@@ -1,8 +1,10 @@
 from collections.abc import AsyncIterator
 from typing import Annotated
 
-from fastapi import Depends
+from fastapi import Depends, HTTPException, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
+from uuid import UUID
 
 from backend.app.auth.providers import OtpDeliveryProvider
 from backend.app.auth.service import AuthService, OtpDeliveryUnavailable
@@ -31,3 +33,20 @@ async def get_auth_service(
         settings=settings,
         delivery_provider=delivery_provider,
     )
+
+
+bearer_scheme = HTTPBearer()
+
+
+async def get_current_parent_id(
+    credentials: Annotated[HTTPAuthorizationCredentials, Depends(bearer_scheme)],
+    service: Annotated[AuthService, Depends(get_auth_service)],
+) -> UUID:
+    parent_id = await service.authenticate_session(credentials.credentials)
+    if parent_id is None:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="A valid parent session is required.",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return parent_id
