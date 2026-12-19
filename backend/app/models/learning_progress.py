@@ -27,13 +27,11 @@ class LearningProgress(Base):
             ondelete="CASCADE",
             name="fk_learning_progress_child_parent",
         ),
-        ForeignKeyConstraint(
-            ["objective_id"],
-            ["learning_objectives.id"],
-            ondelete="RESTRICT",
-            name="fk_learning_progress_objective",
+        UniqueConstraint(
+            "child_id",
+            "objective_id",
+            name="uq_learning_progress_child_objective",
         ),
-        UniqueConstraint("child_id", "objective_id", name="uq_learning_progress_child_objective"),
         CheckConstraint(
             "status IN ('not_started', 'in_progress', 'mastered')",
             name="ck_learning_progress_status",
