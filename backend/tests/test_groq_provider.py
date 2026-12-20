@@ -39,7 +39,7 @@ async def test_groq_provider_sends_chat_request_and_parses_usage() -> None:
     assert seen["url"] == "https://api.groq.com/openai/v1/chat/completions"
     assert seen["authorization"] == "Bearer test-key"
     assert seen["payload"]["model"] == "openai/gpt-oss-20b"
-    assert seen["payload"]["max_tokens"] == 64
+    assert seen["payload"]["max_completion_tokens"] == 64
     assert result.content == "Hello!"
     assert result.usage.provider == "groq"
     assert result.usage.input_units == 11
