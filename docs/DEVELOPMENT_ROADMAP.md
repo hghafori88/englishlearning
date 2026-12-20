@@ -31,6 +31,8 @@ The roadmap is dependency-ordered. Parallel work should begin only after contrac
 
 ## Phase C — AI and learning science
 - [x] Define provider-neutral ASR, TTS, LLM and pronunciation contracts.
+- [x] Add GroqCloud GPT-OSS 20B text generation adapter and consent-gated tutor API.
+- [ ] Configure the real Groq API key in the backend secret store and verify a live request.
 - [x] Add timeout handling, usage hook and deterministic tests for provider availability/failure.
 - [ ] Implement persistent AI usage/cost accounting and budget enforcement.
 - [ ] Integrate and validate at least one real AI provider.
