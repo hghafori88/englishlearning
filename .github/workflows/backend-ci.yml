@@ -65,8 +65,8 @@ jobs:
         run: alembic current
       - name: Seed starter curriculum twice (idempotency check)
         run: python scripts/seed_curriculum.py && python scripts/seed_curriculum.py
-      - name: Ruff import-fix diagnostic (temporary)
-        run: ruff check --fix backend scripts && git diff -- backend scripts
+      - name: Ruff
+        run: ruff check backend scripts
       - name: Pytest
         run: pytest
       - name: Build API container image
