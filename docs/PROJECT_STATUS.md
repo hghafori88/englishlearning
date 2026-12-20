@@ -90,7 +90,7 @@
 ## External dependencies and constraints
 
 - Real SMS delivery provider and credentials are not configured.
-- Real ASR/TTS/LLM/pronunciation providers are not configured.
+- GroqCloud is integrated but no API key is configured; real ASR/TTS/pronunciation providers are not configured.
 - Managed KMS/secret storage and key rotation are not implemented.
 - iOS signing and App Store release require Apple credentials and release configuration.
 - Production infrastructure, domain/TLS, backups, monitoring and deployment authorization are not configured.
@@ -99,7 +99,7 @@
 
 ## Immediate next work
 
-1. Verify the newest backend CI run with migration 0004, admin API tests, idempotent curriculum seed and Docker build.
+1. Verify the newest backend CI run with migration 0004, admin API tests, Groq adapter/tutor tests, idempotent curriculum seed and Docker build.
 2. Verify Android APK and iOS no-code-sign build.
 3. Verify admin web and dependency security audit workflows.
 4. Add trusted activity evaluation and content-delivery APIs.
