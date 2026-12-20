@@ -48,7 +48,7 @@ class GroqLLMProvider:
                 {"role": message.role, "content": message.content}
                 for message in request.messages
             ],
-            "max_tokens": request.max_output_tokens,
+            "max_completion_tokens": request.max_output_tokens,
             "temperature": request.temperature,
             "stream": False,
         }
