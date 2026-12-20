@@ -4,6 +4,7 @@ import httpx
 import pytest
 import pytest_asyncio
 from cryptography.fernet import Fernet
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 
 from backend.app.ai.contracts import LLMRequest, LLMResult, UsageMetrics
@@ -109,7 +110,7 @@ async def test_tutor_uses_groq_gateway_without_child_profile_identifiers(
             ConsentRecord(
                 child_id=tutor_api_context["child_id"],
                 parent_id=await session.scalar(
-                    __import__("sqlalchemy").select(Child.parent_id).where(
+                    select(Child.parent_id).where(
                         Child.id == tutor_api_context["child_id"]
                     )
                 ),
