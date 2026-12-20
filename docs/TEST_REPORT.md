@@ -60,3 +60,12 @@ This result does not verify later admin models, migration 0004, admin APIs, or t
 - Corrected Flutter Material import deprecation for Flutter 3.50 and fixed small-screen practice page overflow.
 
 Do not infer completion of untested product functions from successful baseline tests.
+
+## Groq provider integration tests (added after the last verified CI baseline)
+
+- Provider success/request payload/usage parsing: added, NOT VERIFIED by GitHub Actions yet.
+- Free-tier HTTP 429 mapping: added, NOT VERIFIED by GitHub Actions yet.
+- Upstream error sanitization: added, NOT VERIFIED by GitHub Actions yet.
+- Malformed response handling: added, NOT VERIFIED by GitHub Actions yet.
+- Tutor API explicit parent consent and omission of child profile identifiers: added, NOT VERIFIED by GitHub Actions yet.
+- Live Groq API call: BLOCKED until an operator creates a Groq API key and configures `GROQ_API_KEY` in the backend environment.
