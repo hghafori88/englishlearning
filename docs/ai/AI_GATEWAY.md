@@ -21,3 +21,9 @@
 ## Important distinction
 
 ASR transcription quality is not equivalent to pronunciation quality. Pronunciation assessment requires a dedicated and validated signal and must be evaluated for the target age, accent, device, and acoustic conditions. Do not label a child as mispronouncing solely because ASR returned an unexpected transcript.
+
+## First real provider — GroqCloud
+
+The first hosted LLM adapter is GroqCloud, implemented in `backend/app/ai/groq.py` and wired through `backend/app/ai/dependencies.py`. The default model is `openai/gpt-oss-20b`. The parent-authenticated tutor endpoint requires the latest explicit `personalization` consent and sends only a short user message plus a fixed child-safe instruction. It does not send the child's profile or identifiers and does not persist conversation content.
+
+This is text generation only, not ASR, TTS, or pronunciation assessment. Configure `GROQ_API_KEY` server-side. See [Groq setup and privacy notes](GROQ_SETUP.md).
