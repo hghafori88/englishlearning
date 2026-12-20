@@ -17,6 +17,9 @@ class Settings(BaseSettings):
     otp_hash_pepper: str | None = None
     session_hash_pepper: str | None = None
     admin_session_hash_pepper: str | None = None
+    groq_api_key: str | None = None
+    groq_model: str = "openai/gpt-oss-20b"
+    groq_timeout_seconds: float = 12.0
 
     model_config = SettingsConfigDict(
         env_file=".env",
