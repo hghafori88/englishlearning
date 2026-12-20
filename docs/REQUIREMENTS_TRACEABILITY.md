@@ -10,7 +10,7 @@ This map links approved requirements to code targets and verification. A planned
 | PRD-CONSENT-01 | Parent consent records | `backend/app/models/consent.py`, child API | Purpose/version history and parent-child DB constraint; baseline tests PASS |
 | PRD-CURR-01 | Structured age-appropriate curriculum | `curriculum/seed/initial_objectives.json`, learning objective model | Starter seed and list API; specialist curriculum validation pending |
 | PRD-LEARN-01 | Adaptive learning with evidence | `backend/app/learning/`, learning tables/API | Evidence categories, mastery gate and review scheduler tested in baseline CI; evaluator integration pending |
-| PRD-AI-01 | Provider-independent AI gateway | `backend/app/ai/` | Contracts, timeout, missing-provider handling and usage hook tested in baseline CI; no real provider |
+| PRD-AI-01 | Provider-independent AI gateway | `backend/app/ai/` | GroqCloud GPT-OSS 20B adapter and consent-gated tutor route added; mock tests added; live API key verification pending |
 | PRD-AUDIO-01 | ASR, TTS, pronunciation interfaces | `backend/app/ai/contracts.py` | Protocols defined; provider adapters and child speech validation pending |
 | PRD-MOB-01 | Flutter Android/iOS child app | `apps/mobile/` | Offline touch mini-lesson; analysis/widget test passed in a runner; release build status pending |
 | PRD-WEB-01 | Persian RTL parent dashboard | `apps/parent-web/` | OTP/profile/consent/progress UI and API client; five Node client tests passed; end-to-end browser flow pending |
