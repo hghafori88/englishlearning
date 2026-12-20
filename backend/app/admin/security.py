@@ -13,7 +13,6 @@ from backend.app.auth.crypto import generate_session_token
 from backend.app.core.config import Settings
 from backend.app.models import AdminSession, AdminUser
 
-
 _PASSWORD_HASHER = PasswordHasher(time_cost=3, memory_cost=65536, parallelism=2)
 _DUMMY_PASSWORD_HASH = _PASSWORD_HASHER.hash("not-a-valid-admin-credential")
 
