@@ -4,7 +4,7 @@ from typing import Any
 
 import httpx
 
-from backend.app.ai.contracts import LLMMessage, LLMRequest, LLMResult, UsageMetrics
+from backend.app.ai.contracts import LLMRequest, LLMResult, UsageMetrics
 from backend.app.ai.gateway import AIProviderUnavailable
 
 
