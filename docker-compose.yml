@@ -23,6 +23,9 @@ services:
       APP_ENVIRONMENT: local
       DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-englishlearning}:${POSTGRES_PASSWORD:-dev-only-change-me}@db:5432/${POSTGRES_DB:-englishlearning}
       CORS_ORIGINS: http://localhost:5173,http://localhost:4173
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+      GROQ_TIMEOUT_SECONDS: ${GROQ_TIMEOUT_SECONDS:-12}
     ports:
       - "8000:8000"
     depends_on:
