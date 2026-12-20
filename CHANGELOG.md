@@ -3,6 +3,9 @@
 ## Unreleased — work/bootstrap-foundation
 
 ### Added
+- GroqCloud text LLM provider adapter using the OpenAI-compatible API and configurable model.
+- Parent-authenticated child tutor endpoint requiring explicit personalization consent, bounded prompt/output, safe error handling, and no child profile identifiers in provider context.
+- Mock-transport tests for Groq success, rate limits, upstream failures, malformed responses, and tutor consent gating.
 - FastAPI backend foundation, health/readiness endpoints, async PostgreSQL persistence and Alembic migration chain.
 - Parent OTP authentication primitives and APIs, opaque revocable parent sessions, and fail-closed SMS adapter.
 - Parent-owned child profiles, parent consent history, and cross-parent data isolation checks.
